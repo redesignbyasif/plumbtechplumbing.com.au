@@ -29,8 +29,8 @@ residential & commercial plumbing contractor.
 
 ## Design notes
 
-- **Brand palette** extracted from the original logo & site photos:
-  blue `#2183C9`, steel grey `#818889`, hi-vis orange `#E8512D` (uniform accent), ink `#101418`.
+- **Brand palette** strictly from the original logo: blue `#2183C9` + steel grey `#818889`
+  (with light/dark shades of the same two colours for readability).
 - **Typography:** Oswald (display) + Inter (body), per brand brief.
 - **Icons:** inline SVG (Lucide-style), consistent stroke style.
 - Some visuals are AI-generated for illustration and are marked as such in the footer;

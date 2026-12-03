@@ -1,19 +1,20 @@
 /* ==========================================================================
    Plumb-Tech Plumbing and Gas — Premium Homepage
-   Design direction: "Hi-Vis Trade" — industrial blueprint motif, hi-vis orange
-   accents, bold condensed display type (Oswald) + Inter body.
+   Design direction: "Hi-Vis Trade" — industrial blueprint motif, bold
+   condensed display type (Oswald) + Inter body. Palette strictly limited
+   to the original logo colours: brand blue #2183C9 + steel grey #818889.
    Mobile-first. GitHub Pages compatible. No dependencies.
    ========================================================================== */
 
 /* ---------- Design tokens ---------- */
 :root {
-  /* Brand palette (extracted from original logo & uniforms) */
-  --blue: #2183C9;
-  --blue-deep: #14699F;
+  /* Brand palette (extracted from the original logo) */
+  --blue: #2183C9;          /* exact logo blue */
+  --blue-deep: #14699F;     /* darker shade of the logo blue for text on light */
   --blue-ink: #0E2A3C;
-  --orange: #E8512D;
-  --orange-deep: #C43F20;
-  --steel: #818889;
+  --steel: #818889;         /* exact logo grey */
+  --steel-ink: #5F686C;     /* grey family dark shade — readable on light bg */
+  --steel-light: #B9C2C8;   /* grey family light shade — readable on dark bg */
   --ink: #101418;
   --ink-soft: #1A2026;
   --paper: #F4F6F7;
@@ -83,9 +84,6 @@ button {
   outline-offset: 2px;
 }
 
-/* Keep anchored section headings clear of the sticky header */
-[id] { scroll-margin-top: 5.5rem; }
-
 ::selection { background: var(--blue); color: var(--white); }
 
 .container {
@@ -104,6 +102,9 @@ button {
   font-weight: 600;
 }
 .skip-link:focus { left: 0; }
+
+/* Keep anchored section headings clear of the sticky header */
+[id] { scroll-margin-top: 5.5rem; }
 
 /* ---------- Reusable components ---------- */
 .btn {
@@ -127,8 +128,8 @@ button {
 .btn:hover { transform: translateY(-2px); }
 .btn:active { transform: translateY(0); }
 
-.btn-orange { background: var(--orange); color: var(--ink); box-shadow: 0 8px 22px rgba(232, 81, 45, 0.35); }
-.btn-orange:hover { background: #F2603B; color: var(--ink); }
+.btn-blue { background: var(--blue); color: var(--white); box-shadow: 0 8px 22px rgba(33, 131, 201, 0.35); }
+.btn-blue:hover { background: #2E90D6; color: var(--white); }
 
 .btn-ghost { border-color: rgba(255, 255, 255, 0.55); color: var(--white); background: rgba(255, 255, 255, 0.06); }
 .btn-ghost:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.14); color: var(--white); }
@@ -154,7 +155,7 @@ button {
   background: currentColor;
 }
 .eyebrow-blue { color: var(--blue-deep); }
-.eyebrow-orange { color: var(--orange-deep); }
+.eyebrow-grey { color: var(--steel-ink); }
 
 .section { padding-block: var(--section-pad); }
 
@@ -216,7 +217,7 @@ button {
   color: var(--muted-on-dark);
   margin: 0;
 }
-.topbar-item svg { width: 15px; height: 15px; fill: none; stroke: var(--orange); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.topbar-item svg { width: 15px; height: 15px; fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 a.topbar-item:hover { color: var(--white); }
 .topbar-links { display: flex; gap: 1.6rem; }
 
@@ -289,7 +290,7 @@ a.topbar-item:hover { color: var(--white); }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
 
 /* ==========================================================================
-   Hero
+   Hero — content anchored to the left edge of the page grid
    ========================================================================== */
 .hero {
   position: relative;
@@ -320,7 +321,13 @@ a.topbar-item:hover { color: var(--white); }
     linear-gradient(to top, rgba(10, 15, 21, 0.9) 0%, transparent 45%);
 }
 
-.hero-inner { max-width: 780px; }
+.hero-inner {
+  /* Left alignment: the container spans the page grid (auto margins keep
+     the responsive gutters), and all content inside hugs its left edge —
+     the same grid line every other section starts on. */
+  margin-left: auto;
+  margin-right: auto;
+}
 
 .hero-eyebrow {
   font-family: var(--font-display);
@@ -328,7 +335,7 @@ a.topbar-item:hover { color: var(--white); }
   font-weight: 600;
   letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--steel-light);
   margin-bottom: 1.1rem;
 }
 
@@ -339,6 +346,7 @@ a.topbar-item:hover { color: var(--white); }
   color: var(--white);
   line-height: 1.04;
   margin-bottom: 1rem;
+  text-align: left;
 }
 .hero-title .accent { color: var(--blue); }
 
@@ -347,6 +355,7 @@ a.topbar-item:hover { color: var(--white); }
   font-size: clamp(0.98rem, 2.6vw, 1.15rem);
   max-width: 620px;
   margin-bottom: 2rem;
+  text-align: left;
 }
 
 .hero-cta {
@@ -354,12 +363,14 @@ a.topbar-item:hover { color: var(--white); }
   flex-wrap: wrap;
   gap: 0.9rem;
   margin-bottom: 2.4rem;
+  justify-content: flex-start;
 }
 
 .hero-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
+  justify-content: flex-start;
 }
 .hero-chips li {
   display: inline-flex;
@@ -374,13 +385,13 @@ a.topbar-item:hover { color: var(--white); }
   padding: 0.55rem 1rem;
   border-radius: 999px;
 }
-.hero-chips svg { width: 16px; height: 16px; fill: none; stroke: var(--orange); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.hero-chips svg { width: 16px; height: 16px; fill: none; stroke: var(--steel-light); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
 /* ==========================================================================
    Ticker
    ========================================================================== */
 .ticker {
-  background: var(--orange);
+  background: var(--blue);
   border-block: 3px solid var(--ink);
   overflow: hidden;
   padding-block: 0.85rem;
@@ -466,7 +477,7 @@ a.topbar-item:hover { color: var(--white); }
   content: "";
   position: absolute;
   inset: 0;
-  border: 3px solid var(--orange);
+  border: 3px solid var(--steel);
   transform: translate(16px, 16px);
   z-index: -1;
 }
@@ -524,7 +535,7 @@ a.topbar-item:hover { color: var(--white); }
   color: var(--blue-deep);
   margin-bottom: 0.7rem;
 }
-.service-tag-orange { color: var(--orange-deep); }
+.service-tag-steel { color: var(--steel-ink); }
 
 .service-body h3 {
   font-size: clamp(1.45rem, 3.6vw, 2.1rem);
@@ -557,8 +568,8 @@ a.topbar-item:hover { color: var(--white); }
 .service-panel-dark h3 { color: var(--white); }
 .service-panel-dark .service-lead,
 .service-panel-dark .service-list p { color: var(--muted-on-dark); }
-.service-panel-dark .service-list li { border-left-color: var(--orange); }
-.service-panel-dark .service-tag { color: var(--orange); }
+.service-panel-dark .service-list li { border-left-color: var(--steel); }
+.service-panel-dark .service-tag { color: var(--steel-light); }
 
 /* ==========================================================================
    Why Plumb-Tech
@@ -685,14 +696,6 @@ a.topbar-item:hover { color: var(--white); }
 }
 
 .process-step { position: relative; padding-left: 58px; }
-.process-step::before {
-  content: "";
-  position: absolute;
-  left: 40px;
-  top: 4px;
-  height: calc(100% - 8px);
-  width: 0;
-}
 
 .process-node {
   position: absolute;
@@ -755,7 +758,7 @@ a.topbar-item:hover { color: var(--white); }
   height: 22px;
   flex: none;
   fill: none;
-  stroke: var(--orange-deep);
+  stroke: var(--blue-deep);
   stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -900,8 +903,8 @@ a.contact-row:hover { color: var(--blue-deep); }
 .fab-call {
   width: 58px;
   height: 58px;
-  background: var(--orange);
-  color: var(--ink);
+  background: var(--blue);
+  color: var(--white);
 }
 .fab-call svg { width: 25px; height: 25px; }
 
@@ -966,11 +969,11 @@ a.contact-row:hover { color: var(--blue-deep); }
   .nav-link::after {
     content: "";
     position: absolute;
-    left: 0.85rem;
-    right: 0.85rem;
+    left: 0.6rem;
+    right: 0.6rem;
     bottom: 0.15rem;
     height: 2px;
-    background: var(--orange);
+    background: var(--blue);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.3s var(--ease);
